@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yolis Graphic Design - Services Créatifs Internationaux</title>
+    <meta name="description" content="Design graphique, montage vidéo, création web et impression pour entreprises et églises. Services créatifs professionnels depuis l'Afrique.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #ec4899;
+            --dark-bg: #0f172a;
+            --light-text: #f1f5f9;
+            --accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+
+        .services {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-bg);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .pricing {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 80px 20px;
+        }
+
+        .pricing-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .pricing-card.featured {
+            border-top-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 20px 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #666;
+        }
+
+        .about {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            margin-bottom: 10px;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group button {
+            background: var(--accent);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+
+        .form-group button:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Yolis Design</div>
+            <nav>
+                <a href="#accueil">Accueil</a>
+                <a href="#services">Services</a>
+                <a href="#tarifs">Tarifs</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Créativité Sans Frontières</h1>
+            <p>Design graphique, montage vidéo, création web et impression pour vos projets internationaux</p>
+            <a href="#contact" class="cta-button">Démarrer un Projet</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Design Graphique</h3>
+                <p>Logos, affiches, flyers et identités visuelles qui capturent l'essence de votre marque</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>Montage Vidéo</h3>
+                <p>Productions vidéo professionnelles avec Adobe Premiere Pro pour tous vos besoins</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Création Web</h3>
+                <p>Sites web modernes, responsifs et performants pour attirer vos clients en ligne</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🖨️</div>
+                <h3>Impression</h3>
+                <p>Flyers, livrets, t-shirts et matériels de qualité professionnelle</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📸</div>
+                <h3>Contenu Visuel</h3>
+                <p>Création de contenus visuels performants pour vos réseaux sociaux et communication</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⛪</div>
+                <h3>Services Église</h3>
+                <p>Communication visuelle spécialisée, médias et matériels pour églises et organisations religieuses</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="pricing">
+        <div class="pricing-content">
+            <h2 class="section-title">Forfaits & Tarification</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>Pour débuter</p>
+                    <div class="price">$99</div>
+                    <p style="color: #666; font-size: 14px;">par projet</p>
+                    <ul>
+                        <li>✓ Design graphique basique</li>
+                        <li>✓ 3 révisions</li>
+                        <li>✓ Fichiers haute résolution</li>
+                        <li>✓ Délai 5-7 jours</li>
+                    </ul>
+                    <button class="cta-button">Commencer</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <p>Le plus populaire</p>
+                    <div class="price">$299</div>
+                    <p style="color: #666; font-size: 14px;">par projet</p>
+                    <ul>
+                        <li>✓ Design complet</li>
+                        <li>✓ Révisions illimitées</li>
+                        <li>✓ Montage vidéo inclus</li>
+                        <li>✓ Délai 3-5 jours</li>
+                        <li>✓ Support prioritaire</li>
+                    </ul>
+                    <button class="cta-button">Choisir</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p>Solutions complètes</p>
+                    <div class="price">Personnalisé</div>
+                    <p style="color: #666; font-size: 14px;">contrat flexible</p>
+                    <ul>
+                        <li>✓ Tous les services</li>
+                        <li>✓ Accompagnement dédié</li>
+                        <li>✓ Création web complète</li>
+                        <li>✓ Délai négocié</li>
+                        <li>✓ Support 24/7</li>
+                    </ul>
+                    <button class="cta-button">Discuter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>À Propos de Yolis</h2>
+                <p>Basée en Afrique, Yolis Graphic Design est une agence créative spécialisée dans les services de design et de production multimedia pour clients internationaux.</p>
+                <p>Nous combinons expertise technique, créativité et professionnalisme pour transformer vos idées en réalités visuelles impactantes.</p>
+                <p>Nos clients incluent des entreprises, des églises, des ONG et des entrepreneurs du monde entier qui font confiance à notre engagement envers l'excellence.</p>
+                <div class="skills">
+                    <span class="skill-tag">Design Graphique</span>
+                    <span class="skill-tag">Adobe Suite</span>
+                    <span class="skill-tag">Web Design</span>
+                    <span class="skill-tag">Montage Vidéo</span>
+                    <span class="skill-tag">Branding</span>
+                    <span class="skill-tag">UX/UI</span>
+                </div>
+            </div>
+            <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); border-radius: 10px; padding: 40px; color: white; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">🚀</div>
+                <h3 style="margin-bottom: 15px;">Prêt à Grandir ?</h3>
+                <p style="margin-bottom: 20px;">Transformez vos projets en succès avec notre expertise créative</p>
+                <a href="#contact" class="cta-button" style="background: var(--accent); color: var(--dark-bg);">Contactez-nous</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <h2>Parlons de Votre Projet</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📧 Email</h4>
+                    <p><a href="mailto:yolisha225@gmail.com" style="color: white; text-decoration: none;">yolisha225@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>🌍 Localisation</h4>
+                    <p>Basée en Afrique<br>Clients Internationaux</p>
+                </div>
+                <div class="contact-item">
+                    <h4>⏱️ Disponibilité</h4>
+                    <p>Projets sur demande<br>Délais flexibles</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 30px;">Envoyez-nous un Message</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nom Complet</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project">Type de Projet</label>
+                        <input type="text" id="project" name="project" placeholder="Ex: Logo, Site Web, Vidéo..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="cta-button">Envoyer le Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Yolis Graphic Design</h3>
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://tiktok.com" target="_blank">TikTok</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 Yolis Graphic Design. Tous droits réservés.</p>
+            <p style="margin-top: 20px; color: #94a3b8; font-size: 14px;">Créé avec passion pour les créatifs africains 🌍</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const project = document.getElementById('project').value;
+            const message = document.getElementById('message').value;
+
+            // Construire le lien mailto
+            const mailtoLink = `mailto:yolisha225@gmail.com?subject=Nouveau projet: ${project}&body=Nom: ${name}%0AEmail: ${email}%0AType de projet: ${project}%0A%0AMessage:%0A${message}`;
+
+            window.location.href = mailtoLink;
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
